@@ -1,0 +1,53 @@
+$ npm test
+
+> smart-campus-practice13@1.0.0 test
+> node --test tests/*.cjs
+
+✔ T1 Free interval (1.728744ms)
+✔ T2 Partial overlap (0.296285ms)
+✔ T3 Blocked room (0.145353ms)
+✔ T4 Zero minutes (0.131122ms)
+✔ T5 Over the limit (0.174996ms)
+✔ T6 Before the clock (0.218771ms)
+✔ T7 Touches 11:00 end (0.16382ms)
+✔ T8 Read-only bookings (1.014046ms)
+✔ exactly 09:00 (0.219201ms)
+✔ exactly 120 minutes (0.298688ms)
+✔ touch before 10:00 (0.137812ms)
+✔ one minute of overlap (0.155658ms)
+✔ fraction (0.123911ms)
+✔ blank time (0.092055ms)
+✔ blank duration (0.213252ms)
+✔ malformed time (0.114438ms)
+✔ cannot cross midnight (0.086818ms)
+✔ may end at midnight (0.126235ms)
+✔ blocked overrides overlap (3.413278ms)
+✔ TOO_LONG feedback for 121 minutes states the 120 limit, the requested length and how to fix it (1.54824ms)
+✔ TOO_LONG feedback for 180 minutes states the 120 limit, the requested length and how to fix it (0.235635ms)
+✔ zero minutes stays invalid with no booking change (0.940518ms)
+✔ exactly 120 minutes stays available (0.207514ms)
+✔ strict future rule stays: 09:00 and earlier are rejected (0.320991ms)
+✔ overlap and blocked-room decisions stay (0.181026ms)
+✔ adjacent endpoint stays available: touch first booking start (0.193413ms)
+✔ adjacent endpoint stays available: touch first booking end (0.145503ms)
+✔ adjacent endpoint stays available: touch second booking start (0.274803ms)
+✔ adjacent endpoint stays available: touch second booking end (0.292849ms)
+✔ booking values and order stay unchanged through all checks (0.254243ms)
+✔ native duration input preserves the raw text for validation (1.427061ms)
+✔ native duration parser preserves or rejects "120.00001" (2.047041ms)
+✔ native duration parser preserves or rejects "1e2" (0.781495ms)
+✔ native duration parser preserves or rejects "120" (1.026024ms)
+✔ native duration parser preserves or rejects "1.5" (1.008088ms)
+✔ native duration parser preserves or rejects "" (1.179018ms)
+✔ native duration parser preserves or rejects "abc" (0.74989ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.588757
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+EXIT_CODE=0

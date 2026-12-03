@@ -1,0 +1,15 @@
+{
+  "app/practice13.html": {
+    "sha256": "23ca1ee6c812da63156d7c62dcc82798a7c78105a7b5cc3c5881c3dcddc88860",
+    "checkerCopies": 1,
+    "executableMatches": true,
+    "exportMatches": true
+  },
+  "dist/practice13.html": {
+    "sha256": "23ca1ee6c812da63156d7c62dcc82798a7c78105a7b5cc3c5881c3dcddc88860",
+    "checkerCopies": 1,
+    "executableMatches": true,
+    "exportMatches": true
+  },
+  "identical": true
+}

@@ -1,0 +1,78 @@
+name: Lesson 13 review gates
+
+on:
+  push:
+    branches: [fix/duration-feedback-lesson13, main]
+  pull_request:
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+  pull_request_review_comment:
+    types: [created, edited, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+jobs:
+  booking-tests:
+    name: booking-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: node tools/verify-lesson13.cjs
+
+  human-review:
+    name: human-review
+    if: github.event.pull_request != null
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require an independent approval and two substantive review comments
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          node <<'NODE'
+          const allowed = new Set(['DiasTursynbek', 'AmantayBekzat']);
+          async function read(path) {
+            const response = await fetch('https://api.github.com/repos/' + process.env.GH_REPO + path, {
+              headers: {Authorization: 'Bearer ' + process.env.GH_TOKEN, Accept: 'application/vnd.github+json'}
+            });
+            if (!response.ok) throw new Error('Review evidence unavailable: HTTP ' + response.status);
+            return response.json();
+          }
+          const pr = process.env.PR_NUMBER;
+          Promise.all([
+            read('/pulls/' + pr + '/reviews?per_page=100'),
+            read('/pulls/' + pr + '/comments?per_page=100'),
+            read('/issues/' + pr + '/comments?per_page=100')
+          ]).then(([reviews, inline, discussion]) => {
+            const latest = new Map();
+            for (const review of reviews) {
+              if (review.state !== 'COMMENTED' && review.state !== 'PENDING') latest.set(review.user.login, review);
+            }
+            if ([...latest.values()].some(r => r.state === 'CHANGES_REQUESTED')) {
+              throw new Error('A reviewer requested changes. Resolve the review before merging.');
+            }
+            for (const reviewer of allowed) {
+              const review = latest.get(reviewer);
+              const comments = [...inline, ...discussion].filter(c =>
+                c.user?.login === reviewer && c.user?.type === 'User' && (c.body || '').trim().length >= 40
+              );
+              if (reviewer !== process.env.PR_AUTHOR && review?.state === 'APPROVED' &&
+                  review.commit_id === process.env.HEAD_SHA && comments.length >= 2) {
+                console.log('Human gate passed: independent approval by ' + reviewer + ' and ' + comments.length + ' review comments.');
+                return;
+              }
+            }
+            throw new Error('Human review pending: DiasTursynbek or AmantayBekzat must leave two substantive comments and approve the current commit.');
+          }).catch(error => {console.error(error.message); process.exitCode = 1;});
+          NODE

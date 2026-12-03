@@ -1,0 +1,42 @@
+$ npm test
+
+> smart-campus-practice13@1.0.0 test
+> node --test tests/*.cjs
+
+✔ T1 Free interval (1.787336ms)
+✔ T2 Partial overlap (0.223888ms)
+✔ T3 Blocked room (0.371484ms)
+✔ T4 Zero minutes (0.160856ms)
+✔ T5 Over the limit (0.146865ms)
+✔ T6 Before the clock (0.182608ms)
+✔ T7 Touches 11:00 end (0.154677ms)
+✔ T8 Read-only bookings (1.39422ms)
+✔ exactly 09:00 (0.228625ms)
+✔ exactly 120 minutes (0.311717ms)
+✔ touch before 10:00 (0.22527ms)
+✔ one minute of overlap (0.142649ms)
+✔ fraction (0.091504ms)
+✔ blank time (0.077533ms)
+✔ blank duration (0.169709ms)
+✔ malformed time (0.124492ms)
+✔ cannot cross midnight (0.144551ms)
+✔ may end at midnight (0.093006ms)
+✔ blocked overrides overlap (0.073838ms)
+✔ native duration input preserves the raw text for validation (1.725666ms)
+✔ native duration parser preserves or rejects "120.00001" (2.1453ms)
+✔ native duration parser preserves or rejects "1e2" (1.589116ms)
+✔ native duration parser preserves or rejects "120" (1.021595ms)
+✔ native duration parser preserves or rejects "1.5" (0.722378ms)
+✔ native duration parser preserves or rejects "" (0.700736ms)
+✔ native duration parser preserves or rejects "abc" (0.94237ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.369473
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+EXIT_CODE=0

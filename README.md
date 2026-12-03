@@ -1,3 +1,31 @@
+# Lesson 13 - Team Workflow and Collaboration
+
+**Source code:** [feature branch](https://github.com/bagdat-mp4/atlas-room-practice12/tree/fix/duration-feedback-lesson13) · [changed checker](https://github.com/bagdat-mp4/atlas-room-practice12/blob/fix/duration-feedback-lesson13/dist/app/checker.js) · [regression tests](https://github.com/bagdat-mp4/atlas-room-practice12/blob/fix/duration-feedback-lesson13/tests/duration-feedback.cjs)
+
+[Bolt project](https://bolt.new/~/sb1-rc7hzhwx) · [Bolt demo, Code-based tab](https://smart-campus-room-av-k08l.bolt.host/practice13.html#code) · [feedback issue #1](https://github.com/bagdat-mp4/atlas-room-practice12/issues/1) · [test issue #2](https://github.com/bagdat-mp4/atlas-room-practice12/issues/2)
+
+This lesson improves the 121-minute validation message. It shows the 120-minute limit, the actual request and an instruction to shorten it. All booking decisions and fictional fixtures stay the same. The handout task pages say Practice 13; its submission example says Practice 14.
+
+Use Node.js 20 or later. No installation is needed to run the checked-in application:
+
+```sh
+git clone --branch fix/duration-feedback-lesson13 https://github.com/bagdat-mp4/atlas-room-practice12.git
+cd atlas-room-practice12
+npm test
+node tools/verify-lesson13.cjs
+npm start
+```
+
+Open http://127.0.0.1:8000. The baseline is `01c302c4ad986a291f453f421274a1039e8c6602`. All 26 original tests pass there. The 11 new tests produce two expected failures on that baseline and pass after the fix. The final suite has 37 passing tests. The differential check compares 2,856 input combinations.
+
+[Workflow and criteria](LESSON13_WORKFLOW.md) · [AI review log](AI_REVIEW_LOG.md) · [background-agent task design](BACKGROUND_AGENT_TASK.md) · [raw evidence](evidence/lesson13/)
+
+The current branch is a review candidate. An independent teammate must leave two substantive comments and approve the current commit before merge. Automated test success does not replace that review. The public demo can still represent the last published version until the reviewed candidate is published.
+
+---
+
+## Earlier low-code comparison material
+
 # Smart Campus — Practice 13
 
 [Published Bolt demo](https://smart-campus-room-av-k08l.bolt.host/practice13.html) · [Bolt project](https://bolt.new/~/sb1-rc7hzhwx)
