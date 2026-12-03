@@ -1,0 +1,10 @@
+$ git check-ignore --no-index -v .env .env.production example.pem example.key node_modules/example coverage/example .cache/example
+.gitignore:4:.env	.env
+.gitignore:5:.env.*	.env.production
+.gitignore:7:*.pem	example.pem
+.gitignore:8:*.key	example.key
+.gitignore:1:node_modules/	node_modules/example
+.gitignore:9:coverage/	coverage/example
+.gitignore:10:.cache/	.cache/example
+
+EXIT_CODE=0

@@ -1,0 +1,7 @@
+node tools/build.cjs
+Build: persistent app/ copied to generated dist/.
+
+Published dist/practice13.html vs app/practice13.html:
+IDENTICAL
+
+executable fixed-checker copies: 1 source-map copies: 1

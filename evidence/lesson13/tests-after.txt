@@ -1,0 +1,233 @@
+TAP version 13
+# Subtest: T1 Free interval
+ok 1 - T1 Free interval
+  ---
+  duration_ms: 1.012755
+  type: 'test'
+  ...
+# Subtest: T2 Partial overlap
+ok 2 - T2 Partial overlap
+  ---
+  duration_ms: 1.125914
+  type: 'test'
+  ...
+# Subtest: T3 Blocked room
+ok 3 - T3 Blocked room
+  ---
+  duration_ms: 0.094911
+  type: 'test'
+  ...
+# Subtest: T4 Zero minutes
+ok 4 - T4 Zero minutes
+  ---
+  duration_ms: 0.07507
+  type: 'test'
+  ...
+# Subtest: T5 Over the limit
+ok 5 - T5 Over the limit
+  ---
+  duration_ms: 0.160061
+  type: 'test'
+  ...
+# Subtest: T6 Before the clock
+ok 6 - T6 Before the clock
+  ---
+  duration_ms: 0.080481
+  type: 'test'
+  ...
+# Subtest: T7 Touches 11:00 end
+ok 7 - T7 Touches 11:00 end
+  ---
+  duration_ms: 0.126531
+  type: 'test'
+  ...
+# Subtest: T8 Read-only bookings
+ok 8 - T8 Read-only bookings
+  ---
+  duration_ms: 0.698103
+  type: 'test'
+  ...
+# Subtest: exactly 09:00
+ok 9 - exactly 09:00
+  ---
+  duration_ms: 0.279781
+  type: 'test'
+  ...
+# Subtest: exactly 120 minutes
+ok 10 - exactly 120 minutes
+  ---
+  duration_ms: 0.285951
+  type: 'test'
+  ...
+# Subtest: touch before 10:00
+ok 11 - touch before 10:00
+  ---
+  duration_ms: 0.118951
+  type: 'test'
+  ...
+# Subtest: one minute of overlap
+ok 12 - one minute of overlap
+  ---
+  duration_ms: 0.08384
+  type: 'test'
+  ...
+# Subtest: fraction
+ok 13 - fraction
+  ---
+  duration_ms: 0.0596
+  type: 'test'
+  ...
+# Subtest: blank time
+ok 14 - blank time
+  ---
+  duration_ms: 0.04548
+  type: 'test'
+  ...
+# Subtest: blank duration
+ok 15 - blank duration
+  ---
+  duration_ms: 0.08451
+  type: 'test'
+  ...
+# Subtest: malformed time
+ok 16 - malformed time
+  ---
+  duration_ms: 0.04239
+  type: 'test'
+  ...
+# Subtest: cannot cross midnight
+ok 17 - cannot cross midnight
+  ---
+  duration_ms: 0.04276
+  type: 'test'
+  ...
+# Subtest: may end at midnight
+ok 18 - may end at midnight
+  ---
+  duration_ms: 0.04646
+  type: 'test'
+  ...
+# Subtest: blocked overrides overlap
+ok 19 - blocked overrides overlap
+  ---
+  duration_ms: 0.0413
+  type: 'test'
+  ...
+# Subtest: TOO_LONG feedback for 121 minutes states the 120 limit, the requested length and how to fix it
+ok 20 - TOO_LONG feedback for 121 minutes states the 120 limit, the requested length and how to fix it
+  ---
+  duration_ms: 1.172235
+  type: 'test'
+  ...
+# Subtest: TOO_LONG feedback for 180 minutes states the 120 limit, the requested length and how to fix it
+ok 21 - TOO_LONG feedback for 180 minutes states the 120 limit, the requested length and how to fix it
+  ---
+  duration_ms: 0.217321
+  type: 'test'
+  ...
+# Subtest: zero minutes stays invalid with no booking change
+ok 22 - zero minutes stays invalid with no booking change
+  ---
+  duration_ms: 0.631022
+  type: 'test'
+  ...
+# Subtest: exactly 120 minutes stays available
+ok 23 - exactly 120 minutes stays available
+  ---
+  duration_ms: 0.155261
+  type: 'test'
+  ...
+# Subtest: strict future rule stays: 09:00 and earlier are rejected
+ok 24 - strict future rule stays: 09:00 and earlier are rejected
+  ---
+  duration_ms: 0.841643
+  type: 'test'
+  ...
+# Subtest: overlap and blocked-room decisions stay
+ok 25 - overlap and blocked-room decisions stay
+  ---
+  duration_ms: 0.16316
+  type: 'test'
+  ...
+# Subtest: adjacent endpoint stays available: touch first booking start
+ok 26 - adjacent endpoint stays available: touch first booking start
+  ---
+  duration_ms: 0.18732
+  type: 'test'
+  ...
+# Subtest: adjacent endpoint stays available: touch first booking end
+ok 27 - adjacent endpoint stays available: touch first booking end
+  ---
+  duration_ms: 0.11768
+  type: 'test'
+  ...
+# Subtest: adjacent endpoint stays available: touch second booking start
+ok 28 - adjacent endpoint stays available: touch second booking start
+  ---
+  duration_ms: 0.332982
+  type: 'test'
+  ...
+# Subtest: adjacent endpoint stays available: touch second booking end
+ok 29 - adjacent endpoint stays available: touch second booking end
+  ---
+  duration_ms: 0.381822
+  type: 'test'
+  ...
+# Subtest: booking values and order stay unchanged through all checks
+ok 30 - booking values and order stay unchanged through all checks
+  ---
+  duration_ms: 0.279041
+  type: 'test'
+  ...
+# Subtest: native duration input preserves the raw text for validation
+ok 31 - native duration input preserves the raw text for validation
+  ---
+  duration_ms: 0.780423
+  type: 'test'
+  ...
+# Subtest: native duration parser preserves or rejects "120.00001"
+ok 32 - native duration parser preserves or rejects "120.00001"
+  ---
+  duration_ms: 1.231675
+  type: 'test'
+  ...
+# Subtest: native duration parser preserves or rejects "1e2"
+ok 33 - native duration parser preserves or rejects "1e2"
+  ---
+  duration_ms: 0.619223
+  type: 'test'
+  ...
+# Subtest: native duration parser preserves or rejects "120"
+ok 34 - native duration parser preserves or rejects "120"
+  ---
+  duration_ms: 1.142615
+  type: 'test'
+  ...
+# Subtest: native duration parser preserves or rejects "1.5"
+ok 35 - native duration parser preserves or rejects "1.5"
+  ---
+  duration_ms: 0.494932
+  type: 'test'
+  ...
+# Subtest: native duration parser preserves or rejects ""
+ok 36 - native duration parser preserves or rejects ""
+  ---
+  duration_ms: 0.483392
+  type: 'test'
+  ...
+# Subtest: native duration parser preserves or rejects "abc"
+ok 37 - native duration parser preserves or rejects "abc"
+  ---
+  duration_ms: 0.494502
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 153.914723
+exit=0

@@ -1,0 +1,58 @@
+$ node --test tests/duration-feedback.cjs
+✖ TOO_LONG feedback for 121 minutes states the 120 limit, the requested length and how to fix it (2.086849ms)
+✖ TOO_LONG feedback for 180 minutes states the 120 limit, the requested length and how to fix it (0.236006ms)
+✔ zero minutes stays invalid with no booking change (1.129485ms)
+✔ exactly 120 minutes stays available (0.214335ms)
+✔ strict future rule stays: 09:00 and earlier are rejected (0.293871ms)
+✔ overlap and blocked-room decisions stay (0.187805ms)
+✔ adjacent endpoint stays available: touch first booking start (0.171992ms)
+✔ adjacent endpoint stays available: touch first booking end (0.127637ms)
+✔ adjacent endpoint stays available: touch second booking start (0.149619ms)
+✔ adjacent endpoint stays available: touch second booking end (0.289435ms)
+✔ booking values and order stay unchanged through all checks (0.397032ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 149.148192
+
+✖ failing tests:
+
+test at tests/duration-feedback.cjs:8:3
+✖ TOO_LONG feedback for 121 minutes states the 120 limit, the requested length and how to fix it (2.086849ms)
+  AssertionError [ERR_ASSERTION]: message must repeat the requested 121 minutes
+      at TestContext.<anonymous> (/workspace/scratch/6ac255381504/work/lesson13/tests/duration-feedback.cjs:14:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/duration-feedback.cjs:8:3
+✖ TOO_LONG feedback for 180 minutes states the 120 limit, the requested length and how to fix it (0.236006ms)
+  AssertionError [ERR_ASSERTION]: message must repeat the requested 180 minutes
+      at TestContext.<anonymous> (/workspace/scratch/6ac255381504/work/lesson13/tests/duration-feedback.cjs:14:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+EXIT_CODE=1

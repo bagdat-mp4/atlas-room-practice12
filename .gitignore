@@ -1,3 +1,13 @@
 node_modules/
 .DS_Store
 *.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+coverage/
+.cache/
+
+# dist/ contains the existing hand-written application and pinned vendor files.
+# Keep it tracked so a fresh clone runs without an installation step.
