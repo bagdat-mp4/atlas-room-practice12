@@ -57,3 +57,40 @@ test('booking values and order stay unchanged through all checks', () => {
   checker.check({start: '11:00', duration: 30, blocked: false});
   assert.deepEqual(checker.bookings(), before);
 });
+
+// Review on PR #3 (DiasTursynbek): say how much to shorten, guard against undefined, cover form strings and huge values.
+for (const [minutes, phrase] of [[121, 'Shorten it by 1 minute to'], [180, 'Shorten it by 60 minutes to'], [241, 'Shorten it by 121 minutes to']]) {
+  test('TOO_LONG for ' + minutes + ' minutes says exactly how much to shorten', () => {
+    const result = checker.check({start: '12:00', duration: minutes, blocked: false});
+    assert.equal(result.code, 'TOO_LONG');
+    assert.ok(result.message.includes(phrase), result.message);
+  });
+}
+
+test('TOO_LONG message never shows "undefined" when the length is missing', () => {
+  for (const length of [undefined, NaN, null, 120]) {
+    const message = checker.messages.TOO_LONG(length);
+    assert.ok(!/undefined|NaN|null/.test(message), message);
+    assert.ok(message.includes('120'));
+  }
+});
+
+test('duration "121" as a form string gives the same TOO_LONG feedback as the number', () => {
+  for (const duration of ['121', ' 121 ']) {
+    const result = checker.check({start: '12:00', duration, blocked: false});
+    assert.equal(result.code, 'TOO_LONG');
+    assert.equal(result.message, checker.check({start: '12:00', duration: 121, blocked: false}).message);
+  }
+});
+
+test('huge durations are INVALID_INTERVAL and are never echoed', () => {
+  for (const duration of [1e21, '1000000000000000000000', '9'.repeat(400)]) {
+    const result = checker.check({start: '12:00', duration, blocked: false});
+    assert.equal(result.code, 'INVALID_INTERVAL');
+    assert.ok(!/e\+|Infinity|\d{5,}/.test(result.message), result.message);
+  }
+});
+
+test('23:30 with 121 minutes stays INVALID_INTERVAL (end-of-day check runs first, unchanged)', () => {
+  assert.equal(checker.check({start: '23:30', duration: 121, blocked: false}).code, 'INVALID_INTERVAL');
+});
